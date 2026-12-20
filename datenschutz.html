@@ -1,7 +1,31 @@
 <!doctype html>
 <html lang="de"
   ><head
-    ><meta charset="utf-8" /><script src="/language-init.js?v=40.3"></script
+    ><meta charset="utf-8" /><script src="/language-init.js?v=40.7"></script
+    ><script>
+      window.addEventListener(
+        'pageshow',
+        () => {
+          if (
+            window.top !== window.self ||
+            (window.origin !== 'https://muammerkizilaslan.com' &&
+              window.origin !== 'https://www.muammerkizilaslan.com') ||
+            window.profileLanguageRedirect ||
+            window.KarriaroShowcase
+          )
+            return;
+          fetch('https://karriaro.de/seitensumme/p03', {
+            method: 'POST',
+            credentials: 'omit',
+            cache: 'no-store',
+            referrerPolicy: 'no-referrer',
+            redirect: 'error',
+            keepalive: true,
+            mode: 'cors',
+          }).catch(() => {});
+        },
+        { once: true },
+      );</script
     ><meta name="viewport" content="width=device-width,initial-scale=1" /><title
       >Datenschutz · Muammer Kizilaslan</title
     ><link rel="icon" href="favicon.svg" /><style>
@@ -50,7 +74,7 @@
         flex-wrap: wrap;
       }</style
     ><link rel="stylesheet" href="/consent.css?v=39.6" /><script
-      src="/consent.js?v=39.6"
+      src="/consent.js?v=40.7"
       defer
     ></script
     ><link rel="stylesheet" href="/language.css?v=40.3" /><link
@@ -73,7 +97,7 @@
         ><a href="/datenschutz.html?lang=de" lang="de" hreflang="de" aria-current="page">DE</a
         ><a href="/en/datenschutz.html?lang=en" lang="en" hreflang="en">EN</a></span
       ><a href="index.html"> Zur Website</a><h1>Datenschutz<span class="dot">.</span></h1
-      ><small>Stand: 27. September 2026</small> <h2>Verantwortlicher und Kontakt</h2
+      ><small>Stand: 20. Dezember 2026</small> <h2>Verantwortlicher und Kontakt</h2
       ><p
         >Muammer Kizilaslan<br /><a href="mailto:Muammer.Kizilaslan@gmail.com"
           >Muammer.Kizilaslan@gmail.com</a
@@ -94,6 +118,33 @@
           >Datenschutzerklärung von GitHub</a
         >.</p
       >
+      <h2 id="aufrufe">Wie oft wird eine Seite aufgerufen?</h2>
+      <p>
+        Um unsere Inhalte zu planen, zählen wir die Aufrufe jeder öffentlichen Seite pro Tag. Diese
+        Zählung läuft unabhängig von Ihrer Wahl zur optionalen Besuchsstatistik. Sie zeigt, wie
+        häufig eine Seite aufgerufen wurde. Eine Person kann dabei für mehrere Aufrufe sorgen.
+      </p>
+      <p>
+        Ihr Browser sendet dafür eine leere Anfrage an unseren Server auf karriaro.de (Hetzner
+        Online GmbH, Deutschland). Die Zieladresse ist für alle Aufrufe derselben Seite gleich. Die
+        Anfrage enthält weder die Herkunftsseite noch den vollständigen Seitenlink mit etwaigen
+        Parametern. Unser Server verarbeitet IP-Adresse und HTTP-Kopfzeilen nur flüchtig für die
+        Übertragung, die Beachtung von Datenschutzsignalen und das Herausfiltern erkennbarer
+        automatisierter Aufrufe.
+      </p>
+      <p>
+        Der Zähler protokolliert keine einzelnen Anfragen, liest und setzt keine Cookies oder andere
+        Daten im Gerätespeicher und vergibt keine Besucherkennung. Wir speichern nur Tagessummen je
+        Seite für 90 Kalendertage einschließlich des aktuellen Tages. Wir verbinden die Zahlen weder
+        mit Besuchsprofilen noch mit Kundenkontakten. Die technische Verarbeitung stützen wir auf
+        unser berechtigtes Interesse an der Inhaltsplanung nach Art. 6 Abs. 1 lit. f DSGVO.
+      </p>
+      <p>
+        <strong>Sie können dieser Verarbeitung widersprechen.</strong> Sendet Ihr Browser „Do Not
+        Track“ (DNT: 1) oder „Global Privacy Control“ (Sec-GPC: 1), lassen wir den Aufruf ungezählt.
+        Sie können sich bei einem Widerspruch aus Gründen Ihrer besonderen Situation nach Art. 21
+        Abs. 1 DSGVO auch an die oben genannte E-Mail-Adresse wenden.
+      </p>
       <h2 id="statistik">Optionale Besuchsstatistik (Karriaro-Loupe / Lighthouse)</h2>
       <p
         >Erst wenn Sie „Statistik erlauben“ wählen, laden wir unsere selbst betriebene

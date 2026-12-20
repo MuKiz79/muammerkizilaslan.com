@@ -1,7 +1,31 @@
 <!doctype html>
 <html lang="en"
   ><head
-    ><meta charset="utf-8" /><script src="/language-init.js?v=40.3"></script
+    ><meta charset="utf-8" /><script src="/language-init.js?v=40.7"></script
+    ><script>
+      window.addEventListener(
+        'pageshow',
+        () => {
+          if (
+            window.top !== window.self ||
+            (window.origin !== 'https://muammerkizilaslan.com' &&
+              window.origin !== 'https://www.muammerkizilaslan.com') ||
+            window.profileLanguageRedirect ||
+            window.KarriaroShowcase
+          )
+            return;
+          fetch('https://karriaro.de/seitensumme/p04', {
+            method: 'POST',
+            credentials: 'omit',
+            cache: 'no-store',
+            referrerPolicy: 'no-referrer',
+            redirect: 'error',
+            keepalive: true,
+            mode: 'cors',
+          }).catch(() => {});
+        },
+        { once: true },
+      );</script
     ><meta name="viewport" content="width=device-width,initial-scale=1" /><title
       >Privacy · Muammer Kizilaslan</title
     ><link rel="icon" href="/favicon.svg" /><style>
@@ -50,7 +74,7 @@
         flex-wrap: wrap;
       }</style
     ><link rel="stylesheet" href="/consent.css?v=39.6" /><script
-      src="/consent.js?v=39.6"
+      src="/consent.js?v=40.7"
       defer=""
     ></script
     ><link rel="stylesheet" href="/language.css?v=40.3" /><link
@@ -75,7 +99,7 @@
           >EN</a
         ></span
       ><a href="/en/index.html"> Back to the website</a><h1>Privacy<span class="dot">.</span></h1
-      ><small>Updated: 27 September 2026</small> <h2>Data controller and contact</h2
+      ><small>Updated: 20 December 2026</small> <h2>Data controller and contact</h2
       ><p
         >Muammer Kizilaslan<br /><a href="mailto:Muammer.Kizilaslan@gmail.com"
           >Muammer.Kizilaslan@gmail.com</a
@@ -96,6 +120,32 @@
           >GitHub privacy statement</a
         >.</p
       >
+      <h2 id="aufrufe">How often is each page viewed?</h2>
+      <p>
+        To plan our content, we count views of each public page per day. This count runs
+        independently of your choice about optional visitor analytics. One person can account for
+        several views.
+      </p>
+      <p>
+        Your browser sends an empty request to our server at karriaro.de (Hetzner Online GmbH,
+        Germany). The destination is the same for everyone viewing that page. The request includes
+        neither the referring page nor the full page address with any parameters. Our server briefly
+        processes the IP address and HTTP headers to transmit the request, respect privacy signals
+        and filter out recognisable automated traffic.
+      </p>
+      <p>
+        The counter does not log individual requests, read or write cookies or other data in device
+        storage, or assign visitor IDs. We keep only daily totals per page for 90 calendar days
+        including today. We do not link those totals to visitor profiles or customer records. We
+        base this technical processing on our legitimate interest in planning our content under
+        Article 6(1)(f) GDPR.
+      </p>
+      <p>
+        <strong>You can object to this processing.</strong> We skip the count if your browser sends
+        Do Not Track (DNT: 1) or Global Privacy Control (Sec-GPC: 1). You can also use the email
+        address above to object on grounds relating to your particular situation under Article 21(1)
+        GDPR.
+      </p>
       <h2 id="statistik">Optional visitor statistics (Karriaro-Loupe / Lighthouse)</h2>
       <p
         >We load our self-hosted visitor analytics from lighthouse.karriaro.de only after you choose

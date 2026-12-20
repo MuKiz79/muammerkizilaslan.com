@@ -1,7 +1,31 @@
 <!doctype html>
 <html lang="de"
   ><head
-    ><meta charset="utf-8" /><script src="/language-init.js?v=40.3"></script
+    ><meta charset="utf-8" /><script src="/language-init.js?v=40.7"></script
+    ><script>
+      window.addEventListener(
+        'pageshow',
+        () => {
+          if (
+            window.top !== window.self ||
+            (window.origin !== 'https://muammerkizilaslan.com' &&
+              window.origin !== 'https://www.muammerkizilaslan.com') ||
+            window.profileLanguageRedirect ||
+            window.KarriaroShowcase
+          )
+            return;
+          fetch('https://karriaro.de/seitensumme/p05', {
+            method: 'POST',
+            credentials: 'omit',
+            cache: 'no-store',
+            referrerPolicy: 'no-referrer',
+            redirect: 'error',
+            keepalive: true,
+            mode: 'cors',
+          }).catch(() => {});
+        },
+        { once: true },
+      );</script
     ><meta name="viewport" content="width=device-width,initial-scale=1" /><title
       >Impressum · Muammer Kizilaslan</title
     ><link rel="icon" href="favicon.svg" /><style>
@@ -50,7 +74,7 @@
         flex-wrap: wrap;
       }</style
     ><link rel="stylesheet" href="/consent.css?v=39.6" /><script
-      src="/consent.js?v=39.6"
+      src="/consent.js?v=40.7"
       defer
     ></script
     ><link rel="stylesheet" href="/language.css?v=40.3" /><link

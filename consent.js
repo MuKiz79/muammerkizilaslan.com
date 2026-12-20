@@ -8,28 +8,28 @@
     version = 1;
   const copy = en
     ? {
-        title: 'May we learn from your visit?',
-        text: 'Optional statistics help us understand which pages are useful: visit paths, time on page, device, approximate region and possible business-network hints. We use a browser identifier in local storage. No recording of form contents or screen sessions.',
+        title: 'Allow optional visitor analytics?',
+        text: 'Regardless of your choice, our server at karriaro.de counts page views per day without visitor IDs. With your permission, we also use a locally stored browser ID to analyse visit paths, time on page, device, approximate region and possible business networks. No screen or form recordings.',
         allow: 'Allow statistics',
         deny: 'Decline',
         settings: 'Privacy settings',
         privacy: 'Privacy information',
         close: 'Close',
         saved: 'Your choice has been saved.',
-        statusOn: 'Statistics are enabled.',
-        statusOff: 'Statistics are disabled.',
+        statusOn: 'Optional visitor analytics are on.',
+        statusOff: 'Optional visitor analytics are off.',
       }
     : {
-        title: 'Dürfen wir aus Ihrem Besuch lernen?',
-        text: 'Optionale Statistiken zeigen uns, welche Seiten hilfreich sind: Besuchswege, Verweildauer, Gerät, ungefähre Region und mögliche Hinweise auf ein Unternehmensnetzwerk. Dafür nutzen wir eine Browserkennung im lokalen Speicher. Keine Aufzeichnung von Formularinhalten oder Bildschirm-Sitzungen.',
+        title: 'Optionale Besuchsstatistik erlauben?',
+        text: 'Unabhängig von Ihrer Wahl zählt unser Server auf karriaro.de Seitenaufrufe pro Tag ohne Besucherkennung. Mit Ihrer Erlaubnis werten wir zusätzlich Besuchswege, Dauer, Gerät, ungefähre Region und mögliche Firmennetzwerke über eine lokal gespeicherte Browserkennung aus. Keine Aufzeichnung von Formularen oder Bildschirm.',
         allow: 'Statistik erlauben',
         deny: 'Ablehnen',
         settings: 'Datenschutzeinstellungen',
         privacy: 'Datenschutzinformationen',
         close: 'Schließen',
         saved: 'Ihre Auswahl wurde gespeichert.',
-        statusOn: 'Die Statistik ist eingeschaltet.',
-        statusOff: 'Die Statistik ist ausgeschaltet.',
+        statusOn: 'Die optionale Besuchsstatistik ist eingeschaltet.',
+        statusOff: 'Die optionale Besuchsstatistik ist ausgeschaltet.',
       };
   const personal =
     location.hostname.includes('muammerkizilaslan') ||
@@ -117,7 +117,7 @@
   allow.type = 'button';
   allow.textContent = copy.allow;
   const privacy = document.createElement('a');
-  privacy.href = (en ? '/en' : '') + '/datenschutz.html#statistik';
+  privacy.href = (en ? '/en' : '') + '/datenschutz.html#aufrufe';
   privacy.textContent = copy.privacy;
   const close = document.createElement('button');
   close.type = 'button';
