@@ -24,6 +24,7 @@
     /^\/(?:index\.html)?$/.test(location.pathname) &&
     preferred === 'en'
   ) {
+    window.profileLanguageRedirect = true;
     location.replace('/en/' + location.search + location.hash);
     return;
   }
