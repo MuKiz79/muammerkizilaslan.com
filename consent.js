@@ -11,7 +11,7 @@
   const copy = en
     ? {
         title: 'Allow optional visitor analytics?',
-        text: 'Regardless of your choice, my server at karriaro.de counts page views per day without visitor IDs. With your permission, Loupe also uses a local session ID and your IP address to assess interest based on pages viewed, clicks and time spent. It determines your device, approximate location and possible business network. You can withdraw consent in Privacy settings.',
+        text: 'Regardless of your choice, my server at karriaro.de counts page views per day without visitor IDs. With your permission, Loupe also uses a local session ID and your IP address to assess interest based on pages viewed, clicks and time spent. It estimates your location and identifies the device type. A business network check requires separate consent. You can withdraw consent in Privacy settings.',
         allow: 'Allow statistics',
         deny: 'Decline',
         settings: 'Privacy settings',
@@ -23,7 +23,7 @@
       }
     : {
         title: 'Optionale Besuchsstatistik erlauben?',
-        text: 'Unabhängig von Ihrer Wahl zählt mein Server auf karriaro.de Seitenaufrufe pro Tag ohne Besucherkennung. Mit Ihrer Erlaubnis wertet Loupe über eine lokale Sitzungskennung und Ihre IP-Adresse das Interesse an Inhalten anhand von Besuchswegen, Klicks und Dauer aus. Loupe ermittelt Gerät, ungefähren Standort und mögliche Firmennetzwerke. Widerruf in den Datenschutzeinstellungen.',
+        text: 'Unabhängig von Ihrer Wahl zählt mein Server auf karriaro.de Seitenaufrufe pro Tag ohne Besucherkennung. Mit Ihrer Erlaubnis wertet Loupe über eine lokale Sitzungskennung und Ihre IP-Adresse das Interesse an Inhalten anhand von Besuchswegen, Klicks und Dauer aus. Loupe ermittelt den Gerätetyp und schätzt Ihren Standort. Ein Firmennetzabgleich erfordert eine eigene Zustimmung. Widerruf in den Datenschutzeinstellungen.',
         allow: 'Statistik erlauben',
         deny: 'Ablehnen',
         settings: 'Datenschutzeinstellungen',

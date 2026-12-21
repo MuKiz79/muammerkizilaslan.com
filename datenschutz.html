@@ -75,7 +75,7 @@
         flex-wrap: wrap;
       }</style
     ><link rel="stylesheet" href="/consent.css?v=39.6" /><script
-      src="/consent.js?v=40.8"
+      src="/consent.js?v=40.9"
       defer
     ></script
     ><link rel="stylesheet" href="/language.css?v=40.3" /><link
@@ -98,7 +98,7 @@
         ><a href="/datenschutz.html?lang=de" lang="de" hreflang="de" aria-current="page">DE</a
         ><a href="/en/datenschutz.html?lang=en" lang="en" hreflang="en">EN</a></span
       ><a href="index.html"> Zur Website</a><h1>Datenschutz<span class="dot">.</span></h1
-      ><small>Stand 20. Dezember 2026</small>
+      ><small>Stand 21. Dezember 2026</small>
       <h2 id="kontakt">Verantwortlicher und Kontakt</h2>
       <p
         >Muammer Kizilaslan<br />Spitalstr. 7<br />77761 Schiltach<br />Deutschland<br />
@@ -181,20 +181,17 @@
         >
       </ul>
       <p
-        >Aus Ihrer IP-Adresse ermittelt Loupe über lokale Datenbanken das Netzwerk und einen
-        ungefähren Standort bis zur Stadt, gegebenenfalls mit geschätzten Koordinaten und
-        Genauigkeitsradius. Bei der DNS-Rückwärtsabfrage zur Ermittlung des Hostnamens wird die
-        IP-Adresse in der Anfrage an DNS-Dienste verarbeitet. Netzbetreiber und Hostname können auf
-        ein Unternehmensnetzwerk hinweisen. IPinfo und Dealfront sind für dieses Profil deaktiviert.
+        >Aus Ihrer IP-Adresse schätzt Loupe über lokale Datenbanken den Standort bis zur Stadt,
+        gegebenenfalls mit geschätzten Koordinaten und Genauigkeitsradius. Diese Schätzung ist
+        unabhängig von der freiwilligen Standortfreigabe Ihres Geräts.
       </p>
       <p
-        >Loupe speichert abgeleitete Standort- und Netzwerkdaten sowie einen pro UTC-Tag wechselnden
-        Prüfwert der IP-Adresse (Hash). So lassen sich mögliche erneute Aufrufe am selben Tag
-        erkennen. Die Daten sind pseudonymisiert. Der Prüfwert bleibt mit dem jeweiligen Aufruf bis
-        zu dessen Löschung gespeichert. Eine interne Bewertung fasst etwa Seitenzahl und
-        Verweildauer als Hinweis auf das Interesse an den Inhalten zusammen. Daraus folgen keine
-        automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung. Es gibt
-        keine Bildschirmaufzeichnung.
+        >Loupe speichert die abgeleiteten Standortdaten pseudonymisiert. Neue Aufrufe enthalten
+        keinen täglichen Prüfwert der IP-Adresse mehr. Frühere Aufrufe können bis zu ihrer Löschung
+        noch einen solchen Prüfwert und Angaben zum Netzwerk enthalten. Eine interne Bewertung fasst
+        etwa Seitenzahl und Verweildauer als Hinweis auf das Interesse an den Inhalten zusammen.
+        Daraus folgen keine automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher
+        Wirkung. Es gibt keine Bildschirmaufzeichnung.
       </p>
       <p
         >Eine zufällige Sitzungskennung im lokalen Speicher
@@ -205,6 +202,49 @@
         ihr Beginn über 365 Tage zurückliegt, bei erkannten Bots nach 30 Tagen. Zusammengefasste
         Zahlen ohne Personenbezug können länger bleiben.
       </p>
+      <h3 id="ort-firma">Freiwillige Angaben zu Ort und Firma</h3>
+      <p
+        >Nach der Freigabe der Besuchsstatistik können Sie am Seitenende unter „Ort &amp; Firma“
+        Ihre Stadt, den Namen Ihrer Firma oder beides angeben. Sie entscheiden für jede Angabe
+        einzeln und bestätigen Ihre Auswahl für diesen Besuch. Beim nächsten Besuch entscheiden Sie
+        neu. Die Website funktioniert auch ohne diese Angaben.</p
+      >
+      <p
+        >Sie können die Stadt selbst eingeben oder einen Vorschlag anfordern. Für den Vorschlag
+        müssen Sie den Standortzugriff im Browser erlauben. Ihr Gerät kann dabei den Standortdienst
+        seines Anbieters nutzen. Der Browser sucht den Ort auf Ihrem Gerät in einem dafür geladenen
+        Ortsverzeichnis. Loupe erhält nur den von Ihnen bestätigten Ortsnamen. Die
+        Standortkoordinaten Ihres Geräts gehen dabei nicht an Loupe.</p
+      >
+      <p
+        >Nur wenn Sie den Firmennetzabgleich gesondert erlauben, gleicht der Server Ihre IP-Adresse
+        mit einer lokal gespeicherten Liste von Netzen und ihren Betreibern ab (ASN-Verzeichnis).
+        Dafür erhält kein externer Dienst Ihre IP-Adresse. Ein Treffer ist ein unsicherer Hinweis
+        auf den Netzbetreiber. Er belegt weder Ihre Firmenzugehörigkeit noch Ihre Identität.</p
+      >
+      <p
+        >Ich sehe die freigegebenen Angaben zusammen mit den aufgerufenen Seiten und erfassten
+        Schritten dieses Besuchs in der internen Auswertung von Karriaro-Loupe. Damit schätze ich
+        die Nachfrage aus Regionen und Unternehmen ein. Ich gleiche die Angaben nicht mit meinem
+        Kundensystem ab und verwende sie nicht für Werbeversand. Grundlage ist Ihre Einwilligung
+        nach Art. 6 Abs. 1 Buchst. a DSGVO und § 25 Abs. 1 TDDDG.</p
+      >
+      <p
+        >Die Zusatzangaben und das Ergebnis des Netzabgleichs werden für höchstens sieben Tage
+        gespeichert. Eine geschützte Kennung ordnet diese Angaben nur diesem Besuch zu. Nach 30
+        Minuten ohne Aktivität beginnt bei der nächsten Nutzung ein neuer Besuch. Für den Widerruf
+        speichert Ihr Browser einen Löschcode, der bis zu sieben Tage gültig ist. Bewahren Sie
+        diesen Code vertraulich auf.</p
+      >
+      <p
+        >Sie können Ihre Einwilligung jederzeit mit sofortiger Wirkung widerrufen. Wählen Sie unter
+        „Ort &amp; Firma“ die Option „Widerrufen &amp; löschen“ oder schalten Sie die
+        Besuchsstatistik aus. Auch auf einem anderen Gerät können Sie Ihren Löschcode verwenden.
+        Öffnen Sie dazu die
+        <a href="https://lighthouse.karriaro.de/visit-privacy.html" rel="noreferrer"
+          >Löschseite von Karriaro-Loupe</a
+        >.</p
+      >
       <h2>Auswahl und Widerruf</h2>
       <p
         >Damit Ihre Wahl für diese Website gilt, hinterlegt Ihr Browser sie unter
