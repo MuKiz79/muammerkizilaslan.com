@@ -20,6 +20,8 @@ function setup(saved, blocked = false, legalPage = false) {
   window.self = window.top = window;
   vm.runInNewContext(source, {
     window,
+    Event,
+    navigator: {},
     location: { hostname: 'muammerkizilaslan.com' },
     Date: { now: () => tick },
     clearTimeout: () => {
@@ -31,18 +33,29 @@ function setup(saved, blocked = false, legalPage = false) {
     },
     document: {
       documentElement: { lang: 'de' },
-      querySelector: () => null,
+      getElementById: (id) => elements.find((el) => el.attached && el.id === id),
+      querySelector: (selector) =>
+        selector.includes('footer')
+          ? {
+              parentNode: {},
+              after(el) {
+                el.attached = true;
+              },
+            }
+          : null,
       createElement: () => {
         const node = Object.assign(new EventTarget(), {
           append() {},
           setAttribute() {},
+          toggleAttribute() {},
+          style: { removeProperty() {} },
           focus() {},
           dataset: {},
         });
         elements.push(node);
         return node;
       },
-      head: { appendChild: (element) => scripts.push(element) },
+      head: { append() {}, appendChild: (element) => scripts.push(element) },
       body: { append() {}, classList: { contains: () => legalPage } },
     },
     localStorage: {
@@ -54,13 +67,31 @@ function setup(saved, blocked = false, legalPage = false) {
       },
     },
   });
+  const click = (action) =>
+    elements.find((el) => el.dataset.consentAction === action).dispatchEvent(new Event('click'));
+  const panel = elements.find((el) => el.id === 'privacy-choice-panel');
+  assert.ok(elements.some((el) => el.id === 'kr-datenschutz' && el.attached));
+  assert.equal(panel.hidden, true);
   return {
     values,
-    panel: elements.find((e) => e.className === 'privacy-choice'),
+    panel,
     scripts,
     consent,
-    click: (label) =>
-      elements.find((e) => e.textContent === label).dispatchEvent(new Event('click')),
+    toggle: () => click('options'),
+    accept() {
+      click('options');
+      const stats = elements.find((el) => el.id === 'privacy-statistics');
+      assert.equal(stats.checked, false);
+      stats.checked = true;
+      stats.dispatchEvent(new Event('change'));
+      click('save');
+      assert.equal(panel.hidden, true);
+    },
+    deny() {
+      click('options');
+      click('deny');
+      assert.equal(panel.hidden, true);
+    },
     fire: (type, options) => window.dispatchEvent(Object.assign(new Event(type), options)),
     expire() {
       tick += 181 * 86400000;
@@ -82,23 +113,23 @@ for (const saved of [null, choice(now - 1), '{', choice(now + 100, 'denied')]) {
 
 const legal = setup(null, false, true);
 assert.equal(legal.panel.hidden, true);
-legal.click('Datenschutzeinstellungen');
+legal.toggle();
 assert.equal(legal.panel.hidden, false);
-legal.click('Schließen');
+legal.toggle();
 assert.equal(legal.panel.hidden, true);
 assert.equal(legal.scripts.length, 0);
 
 const site = setup();
-site.click('Statistik erlauben');
+site.accept();
 assert.equal(site.scripts.length, 1);
 assert.equal(JSON.parse(site.values.get(key)).expires, now + 180 * 86400000);
 site.values.set(session, 'visit');
-site.click('Ablehnen');
+site.deny();
 assert.equal(site.scripts[0].dataset.consent, 'denied');
 assert.equal(site.values.has(session), false);
 site.load();
 assert.equal(site.consent.at(-1), 'denied');
-site.click('Statistik erlauben');
+site.accept();
 assert.equal(site.consent.at(-1), 'full');
 assert.equal(site.scripts.length, 1);
 site.values.set(session, 'visit');
@@ -117,9 +148,9 @@ for (const event of ['pageshow', 'storage']) {
 }
 
 const once = setup(null, true);
-once.click('Statistik erlauben');
+once.accept();
 once.load();
 assert.equal(once.values.has(key), false);
-once.click('Ablehnen');
+once.deny();
 assert.equal(once.consent.at(-1), 'denied');
 console.log('PASS: consent, revocation during load, expiry, blocked storage and tab changes');

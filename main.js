@@ -324,7 +324,8 @@
         const relatedTarget = p.i === focusIndex ? 1 : related.includes(p.i) ? 0.7 : 0;
         p.relation = reduce.matches ? relatedTarget : follow(p.relation, relatedTarget, dt, 0.18);
         unsettled ||= Math.abs(p.relation - relatedTarget) > 0.001;
-        const base = p.t[2] === 'primary' ? 0.98 : p.t[2] === 'secondary' ? 0.8 : 0.64;
+        // Keep distant labels legible while preserving depth, overlap fades and chapter transitions.
+        const base = p.t[2] === 'primary' ? 0.98 : p.t[2] === 'secondary' ? 0.91 : 0.82;
         return {
           p,
           x,
@@ -333,7 +334,7 @@
           scale,
           bw,
           bh,
-          targetAlpha: base * spread * (0.5 + 0.5 * FX.smooth(-0.85, 0.65, zz)),
+          targetAlpha: spread * (0.73 + (base - 0.73) * FX.smooth(-0.85, 0.65, zz)),
         };
       })
       .sort(
@@ -367,7 +368,8 @@
             ),
           );
         }
-        a.occlusion = 1 - 0.98 * FX.smooth(0, 0.22, obscured);
+        // Fade while moving, but leave no washed-out fragments behind when two labels meet.
+        a.occlusion = obscured > 0.04 ? 0 : 1;
         a.targetAlpha *= a.occlusion;
       }
     }

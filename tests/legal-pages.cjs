@@ -10,7 +10,7 @@ for (const prefix of ['', 'en/']) {
   const menu = home.split('id="menu"')[1].split('<dialog')[0];
   const footer = home.split('<footer')[1].split('</footer')[0];
   for (const page of [home, notice, policy]) {
-    const matches = [...page.matchAll(/src="\/consent\.js\?v=([\d.]+)"/g)];
+    const matches = [...page.matchAll(/src="\/consent\.js\?v=([a-f0-9]{12})"/g)];
     assert.equal(matches.length, 1);
     scripts.add(matches[0][1]);
     assert.ok(!/(?:tel:|sms:|wa\.me\/|["']telephone["']\s*:)/i.test(page));
@@ -36,5 +36,14 @@ for (const prefix of ['', 'en/']) {
   assert.ok(policy.includes('Spitalstr. 7'));
 }
 assert.equal(scripts.size, 1);
+assert.ok(
+  scripts.has(
+    require('node:crypto')
+      .createHash('sha256')
+      .update(read('consent.js'))
+      .digest('hex')
+      .slice(0, 12),
+  ),
+);
 assert.ok(!/^(?:item\d+\.)?tel[:;]|tel:/im.test(read('muammer-kizilaslan.vcf')));
 console.log('PASS: legal links in both languages, consistent settings script and contact channels');

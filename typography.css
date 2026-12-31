@@ -1,15 +1,15 @@
 /* Shared type scale. Rem units respect browser font-size preferences. */
 :root {
-  --type-caption: 0.75rem;
-  --type-ui: 0.875rem;
-  --type-small: 1rem;
-  --type-body: clamp(1.0625rem, 0.9375rem + 0.2vw, 1.1875rem);
+  --type-caption: var(--kr-caption);
+  --type-ui: var(--kr-small);
+  --type-small: var(--kr-body);
+  --type-body: clamp(1.0625rem, 0.9375rem + 0.2vw, var(--kr-lead));
   --type-lead: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
-  --type-display: clamp(2.75rem, 1.5rem + 2.8vw, 4.25rem);
-  --type-card: clamp(1.625rem, 1rem + 1.2vw, 2.25rem);
+  --type-display: var(--kr-hero);
+  --type-card: var(--kr-title);
 }
 body {
-  font-family: var(--sans, 'Manrope'), Arial, sans-serif;
+  font-family: var(--sans);
   font-kerning: normal;
 }
 .hero-positioning h1,
@@ -19,7 +19,7 @@ body {
 #career-map h2,
 #workshop .workshop-heading h2 {
   font-family: var(--sans);
-  font-weight: 550;
+  font-weight: var(--kr-medium);
   font-size: var(--type-display);
   line-height: 1.12;
   letter-spacing: -0.04em;
@@ -41,7 +41,7 @@ body {
   font-variation-settings: normal;
 }
 .hero-positioning h1 {
-  font-size: clamp(2.75rem, 0.5rem + 3.75vw, 4.75rem);
+  font-size: min(var(--kr-hero), max(2.5rem, 4.25vw));
   line-height: 1.08;
   letter-spacing: -0.045em;
 }
@@ -54,7 +54,7 @@ body {
   letter-spacing: -0.01em;
 }
 .hero-positioning .hero-roles {
-  margin-top: 24px;
+  margin-top: var(--kr-space-6);
 }
 .hero .route-choices button,
 .hero-header nav,
@@ -75,7 +75,7 @@ body {
 .workshop > .chapter,
 .eyebrow {
   font-size: var(--type-caption);
-  line-height: 1.5;
+  line-height: var(--kr-leading);
   letter-spacing: 0.06em;
 }
 #about .about-intro,
@@ -108,7 +108,7 @@ body {
 #workshop .product-result h3 {
   font-family: var(--sans);
   font-size: var(--type-card);
-  font-weight: 550;
+  font-weight: var(--kr-medium);
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
@@ -122,7 +122,7 @@ body {
 #experience summary > small,
 #experience .experience-footer {
   font-size: var(--type-caption);
-  line-height: 1.5;
+  line-height: var(--kr-leading);
   letter-spacing: 0.01em;
 }
 #about .about-foot strong,
@@ -213,12 +213,12 @@ body {
 #contact footer,
 #contact footer .kr-privacy-settings {
   font-size: var(--type-caption);
-  line-height: 1.5;
+  line-height: var(--kr-leading);
 }
 #topic-title {
   font-family: var(--sans);
   font-size: clamp(2.25rem, 6vw, 5.25rem);
-  font-weight: 550;
+  font-weight: var(--kr-medium);
   letter-spacing: -0.04em;
   line-height: 1.08;
   overflow-wrap: anywhere;
@@ -243,20 +243,17 @@ body {
   font-size: var(--type-ui);
 }
 .legal-page {
-  font:
-    1.0625rem/1.7 'Manrope',
-    Arial,
-    sans-serif;
+  font: var(--type-body)/1.7 var(--kr-profile-sans);
 }
 .legal-page h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 550;
+  font-size: var(--kr-heading);
+  font-weight: var(--kr-medium);
   letter-spacing: -0.035em;
   line-height: 1.15;
 }
 .legal-page h2 {
   font-size: 1.375rem;
-  font-weight: 550;
+  font-weight: var(--kr-medium);
   letter-spacing: -0.015em;
   line-height: 1.3;
 }
@@ -269,7 +266,7 @@ body {
   }
   #contact h2 {
     font-size: clamp(3.25rem, 8.5vh, 4.25rem);
-    margin-top: 18px;
+    margin-top: var(--kr-space-4);
   }
   #contact .footer-promo {
     padding-top: 0;
@@ -279,7 +276,7 @@ body {
     margin-top: 10px;
   }
   #selected-work .work-rows summary {
-    padding-block: 16px;
+    padding-block: var(--kr-space-4);
   }
 }
 @media (max-width: 700px) {
@@ -299,7 +296,7 @@ body {
   }
   .hero-positioning .hero-roles,
   .hero-positioning .hero-routes {
-    margin-top: 18px;
+    margin-top: var(--kr-space-4);
   }
   .hero .hero-routes > p,
   .hero .hero-legend,
@@ -329,7 +326,7 @@ body {
     line-height: 1.2;
   }
   #contact .footer-promo-description {
-    font-size: 1rem;
+    font-size: var(--kr-body);
     line-height: 1.6;
   }
 }
@@ -344,7 +341,7 @@ body {
     gap: 0;
   }
   #workshop .product-choices button {
-    min-height: 64px;
+    min-height: var(--kr-space-16);
     padding: 14px;
   }
 }
