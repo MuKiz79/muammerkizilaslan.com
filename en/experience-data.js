@@ -190,9 +190,9 @@
   ];
   const products = {
     presence: {
-      image: '/images/karriaro-webdesign-en-20261004.jpg',
+      image: '/images/karriaro-webdesign-en-20261004.jpg?v=41a30fa9138f',
       imageAlt:
-        'Karriaro Webdesign: Expertise you can experience – business websites and personal branding',
+        'Karriaro-Webdesign with a cabin inside a dial and the headline “A website that speaks for you. And works for you.”',
       imageCaption: 'Karriaro Webdesign · Website preview',
       name: 'Karriaro-Webdesign',
       status: 'Live',

@@ -194,9 +194,9 @@
   ];
   const products = {
     presence: {
-      image: 'images/karriaro-webdesign-de-20261004.jpg',
+      image: 'images/karriaro-webdesign-de-20261004.jpg?v=a80d570babba',
       imageAlt:
-        'Karriaro-Webdesign: Können wird erlebbar – Websites für Unternehmen und Personal Branding',
+        'Karriaro-Webdesign mit einer Hütte im Drehregler und der Überschrift „Eine Website, die für Sie spricht. Und für Sie arbeitet.“',
       imageCaption: 'Karriaro-Webdesign · Website-Vorschau',
       name: 'Karriaro-Webdesign',
       status: 'Live',
