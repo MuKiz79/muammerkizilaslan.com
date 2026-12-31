@@ -1,0 +1,256 @@
+:root {
+  --paper: #f4f4f1;
+  --ink: #1a1b19;
+  --soft: #4c5650;
+  --rule: #c9cec9;
+  --orange: #d9470b;
+  --link: #265b60;
+  font:
+    500 clamp(16px, 1.3vw, 22px)/1.58 Manrope,
+    Arial,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: -0.018em;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  width: min(87%, 1250px);
+  margin: 0 auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible {
+  outline: 2px solid #a73508;
+  outline-offset: 3px;
+}
+a:hover {
+  color: #a73508;
+}
+header,
+footer,
+footer div,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header,
+footer {
+  font-weight: 600;
+  min-height: clamp(72px, 6.6vw, 112px);
+  font-size: max(0.82rem, 15px);
+}
+header {
+  border-bottom: 1px solid var(--rule);
+}
+nav,
+footer div {
+  gap: 1.75rem;
+}
+nav a,
+.back,
+.source,
+.next,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.65em;
+}
+nav a {
+  font:
+    500 14px/1 'Space Grotesk',
+    sans-serif;
+  min-width: 32px;
+  justify-content: center;
+  letter-spacing: 0.04em;
+}
+nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.46em;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+}
+span {
+  color: var(--orange);
+}
+a span {
+  font:
+    500 1.35em/1 'Space Grotesk',
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.09;
+  letter-spacing: -0.053em;
+}
+p {
+  text-wrap: pretty;
+}
+.lead {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  column-gap: 8%;
+  padding-block: clamp(45px, 5.25vw, 90px);
+}
+.lead img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.kicker {
+  font:
+    500 max(0.74rem, 13px)/1.4 'Space Grotesk',
+    Arial,
+    sans-serif;
+  color: var(--soft);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+h1 {
+  font-size: clamp(60px, 6.8vw, 101px);
+  line-height: 0.98;
+  margin: 0.22em 0 0.24em -0.035em;
+}
+em {
+  font:
+    italic 440 1.02em/1.09 'Bodoni Moda',
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.alias {
+  font-size: max(0.79rem, 14px);
+  color: var(--soft);
+}
+.intro {
+  margin-top: 1.26em;
+  font-size: clamp(20px, 1.64vw, 27px);
+  line-height: 1.48;
+  letter-spacing: -0.023em;
+}
+.work {
+  padding-bottom: 2em;
+}
+h2 {
+  font-size: clamp(36px, 3.8vw, 59px);
+  padding-bottom: 0.55em;
+}
+.project {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  gap: 4%;
+  padding: 2.05rem 0 1.6rem;
+  scroll-margin: 1.1em;
+}
+.project .kicker {
+  padding-top: 0.42em;
+}
+.project div {
+  max-width: 65ch;
+}
+h3 {
+  font-size: clamp(26px, 2.1vw, 36px);
+  margin-bottom: 0.55em;
+  letter-spacing: -0.036em;
+}
+.project p:not(.kicker) {
+  color: var(--soft);
+}
+.source {
+  margin-top: 0.74rem;
+  color: var(--link);
+  font-weight: 600;
+  font-size: max(0.85rem, 15px);
+}
+footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 1.2em;
+}
+footer div {
+  font-weight: 500;
+  color: var(--soft);
+}
+@media (max-width: 850px) {
+  .lead {
+    column-gap: 5%;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .project {
+    grid-template-columns: 24% 1fr;
+  }
+}
+@media (max-width: 720px) {
+  body {
+    width: 88%;
+  }
+  header {
+    min-height: 68px;
+  }
+  nav {
+    gap: 1em;
+  }
+  .lead {
+    grid-template-columns: 1fr;
+    padding-block: 2.4em;
+    row-gap: 1.8em;
+  }
+  h1 {
+    font-size: min(15.7vw, 85px);
+    margin-top: 0.32em;
+    margin-bottom: 0.3em;
+  }
+  .intro {
+    font-size: clamp(18px, 4.87vw, 22px);
+    margin-top: 1.05em;
+  }
+  .lead img {
+    aspect-ratio: 1.22;
+    object-position: 50% 32%;
+  }
+  h2 {
+    font-size: clamp(28px, 8.48vw, 41px);
+    padding-bottom: 0.75em;
+  }
+  .project {
+    display: block;
+    padding: 1.36rem 0 1rem;
+  }
+  .project .kicker {
+    padding-top: 0;
+    margin-bottom: 0.7rem;
+  }
+  h3 {
+    font-size: clamp(24px, 6.6vw, 33px);
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+  .work {
+    padding-bottom: 0.5em;
+  }
+  footer {
+    display: block;
+    padding-bottom: 1.8em;
+  }
+  footer div {
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+}
